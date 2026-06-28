@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keep Tabs On Me</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <img src="icon.png" alt="Logo" class="logo-img">
+        <div>
+          <h1 class="title">Keep Tabs On Me</h1>
+          <p class="subtitle">We keep tabs on your tabs!</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Tab Count Status -->
+    <section class="status-section card">
+      <div class="status-header">
+        <span class="status-label">Active Tabs</span>
+        <span class="status-value" id="tab-count-display">0 / 30</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <div class="status-message" id="status-message">All good! Tabs are within the limit.</div>
+      <button class="btn btn-warning hidden" id="btn-close-excess">Close Excess Tabs</button>
+    </section>
+
+    <!-- Tab Stack Info -->
+    <section class="stack-section card">
+      <div class="card-header">
+        <h2>Closed Tab Stack</h2>
+        <span class="badge" id="stack-count-badge">0</span>
+      </div>
+      
+      <!-- List of recent tabs in stack -->
+      <div class="stack-list-container">
+        <div class="empty-stack-msg" id="empty-stack-msg">No tabs in stack.</div>
+        <ul class="stack-list" id="stack-list">
+          <!-- Populated dynamically by popup.js -->
+        </ul>
+        <button class="btn-show-more hidden" id="btn-show-more">Show More</button>
+      </div>
+      
+      <div class="stack-actions">
+        <button class="btn btn-danger-text" id="btn-clear-stack">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          Clear Stack
+        </button>
+      </div>
+    </section>
+
+    <!-- Settings Card -->
+    <section class="settings-section card">
+      <h2>Settings</h2>
+      
+      <div class="setting-item">
+        <div class="setting-info">
+          <label for="input-tab-limit">Tab Limit</label>
+          <span class="setting-desc">Max tabs allowed open per window</span>
+        </div>
+        <input type="number" id="input-tab-limit" min="1" max="100" class="input-number" value="30">
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <label for="input-time-limit">Stack Expiration (days)</label>
+          <span class="setting-desc">Remove closed tabs older than this</span>
+        </div>
+        <input type="number" id="input-time-limit" min="1" max="365" class="input-number" value="30">
+      </div>
+
+      <div class="setting-item toggle-item">
+        <div class="setting-info">
+          <label>Enable Tab Stack</label>
+          <span class="setting-desc">Store pushed tabs on disk</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-stack-enabled" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item toggle-item">
+        <div class="setting-info">
+          <label>Enable Restore</label>
+          <span class="setting-desc">Restore tabs when space opens</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-restore-enabled" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
