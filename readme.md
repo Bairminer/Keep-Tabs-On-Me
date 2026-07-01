@@ -2,6 +2,8 @@
 
 ![Intro](store_assets/intro.png)
 
+[Download from the Chrome Store!](https://chromewebstore.google.com/detail/keep-tabs-on-me/kkfmnmgjjdndpjhoepmekhcfhjojiook)
+
 **Are you a chronic tab hoarder? Does Google Chrome consume your system memory like an all-you-can-eat buffet?**
 
 Say hello to **Keep Tabs On Me**, the extension that literally *keeps tabs on your tabs*!
